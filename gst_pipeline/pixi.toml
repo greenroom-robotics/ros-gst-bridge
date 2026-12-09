@@ -12,44 +12,43 @@ preview = ["pixi-build"]
 gst_pipeline = { path = ".", extras = ["test"] }
 
 [package]
-name = "gst_pipeline"
-version = "0.2.0"
+name        = "gst_pipeline"
+version     = "0.2.0"
 description = "Run GStreamer pipelines in ROS"
-license = "LGPL-3.0-or-later"
-authors = ["Greenroom Robotics <software-team@greenroomrobotics.com>"]
+license     = "LGPL-3.0-or-later"
+authors     = ["Greenroom Robotics <software-team@greenroomrobotics.com>"]
 
 [package.build.backend]
-name = "pixi-build-ros-gr"
+name    = "pixi-build-ros-gr"
 version = "*"
 
 [package.build.config]
-mode = "pixi-native"
-build-type = "ament_python"
-distro = "kilted"
+mode         = "pixi-native"
+build-type   = "ament_python"
 build-number = 1
 
 [package.host-dependencies]
-python = "*"
+python    = "*"
 hatchling = "*"
 
 [package.run-dependencies]
-python = "*"
-ros-kilted-rclpy = "*"
-ros-kilted-std-msgs = "*"
-ros-kilted-diagnostic-updater = "*"
-ros-kilted-diagnostic-msgs = "*"
-gst-python = "*"
-gstreamer = "*"
-gst-plugins-base = "*"
-gst-plugins-good = "*"
-gst_bridge = { path = "../gst_bridge" }
+python                  = "*"
+ros2-rclpy              = "*"
+ros2-std-msgs           = "*"
+ros2-diagnostic-updater = "*"
+ros2-diagnostic-msgs    = "*"
+gst-python              = "*"
+gstreamer               = "*"
+gst-plugins-base        = "*"
+gst-plugins-good        = "*"
+gst_bridge              = { path = "../gst_bridge" }
 
 [package.extra-dependencies.test]
-ros-dev-tools-meta = "*"
-ros-kilted-ament-copyright = "*"
-ros-kilted-ament-flake8 = "*"
-ros-kilted-ament-pep257 = "*"
-pytest = "*"
+ros2-dev-tools-meta  = "*"
+ros2-ament-copyright = "*"
+ros2-ament-flake8    = "*"
+ros2-ament-pep257    = "*"
+pytest               = "*"
 
 [tasks]
 build = "colcon build"
@@ -58,9 +57,9 @@ build = "colcon build"
 # failing step stops the chain and fails the task, so a build break or a test
 # failure both surface — no exit codes to juggle.
 [tasks.colcon-test]
-cmd = "bash -c 'colcon test --event-handlers console_direct+ || [ $? -eq 5 ]'"
+cmd        = "bash -c 'colcon test --event-handlers console_direct+ || [ $? -eq 5 ]'"
 depends-on = ["build"]
 
 [tasks.test]
-cmd = "colcon test-result --all --verbose"
+cmd        = "colcon test-result --all --verbose"
 depends-on = ["colcon-test"]
