@@ -1,3 +1,10 @@
+## gst_bridge [0.2.2](https://github.com/greenroom-robotics/ros-gst-bridge/compare/gst_bridge@0.2.1...gst_bridge@0.2.2) (2026-12-15)
+
+
+### Bug Fixes
+
+* **gst_bridge:** [sc-28485] flag 8-bit images as host byte order ([#13](https://github.com/greenroom-robotics/ros-gst-bridge/issues/13)) ([c0b2bfc](https://github.com/greenroom-robotics/ros-gst-bridge/commit/c0b2bfcd837ddf4d78a60a452f6ba8b808d29313))
+
 ## gst_bridge [0.2.1](https://github.com/greenroom-robotics/ros-gst-bridge/compare/gst_bridge@0.2.0...gst_bridge@0.2.1) (2026-12-09)
 
 
