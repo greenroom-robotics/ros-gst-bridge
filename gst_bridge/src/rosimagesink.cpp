@@ -217,6 +217,16 @@ static gboolean rosimagesink_close (RosBaseSink * ros_base_sink)
   return TRUE;
 }
 
+/* byte order of multi-byte channel data, host order when channels are single bytes */
+static gint rosimagesink_byte_order (const GstVideoFormatInfo * format_info)
+{
+  if(GST_VIDEO_FORMAT_INFO_IS_LE(format_info))
+    return G_LITTLE_ENDIAN;
+  if(format_info->bits > 8)
+    return G_BIG_ENDIAN;
+  return G_BYTE_ORDER;
+}
+
 /* check the caps, register a node and open an publisher */
 static gboolean rosimagesink_setcaps (GstBaseSink * gst_base_sink, GstCaps * caps)
 {
@@ -281,7 +291,7 @@ static gboolean rosimagesink_setcaps (GstBaseSink * gst_base_sink, GstCaps * cap
       depth = depth/8;
       RCLCPP_ERROR(ros_base_sink->logger, "low bits per pixel");
     }
-    endianness = GST_VIDEO_FORMAT_INFO_IS_LE(format_info) ? G_LITTLE_ENDIAN : G_BIG_ENDIAN;
+    endianness = rosimagesink_byte_order(format_info);
   }
   else
   {

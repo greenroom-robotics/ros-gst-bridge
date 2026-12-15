@@ -25,7 +25,7 @@ version = "*"
 [package.build.config]
 mode         = "pixi-native"
 build-type   = "ament_cmake"
-build-number = 3
+build-number = 4
 
 [package.host-dependencies]
 ros2-ament-cmake        = "*"
