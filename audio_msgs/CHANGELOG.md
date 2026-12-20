@@ -1,3 +1,14 @@
+## audio_msgs [1.0.0](https://github.com/greenroom-robotics/ros-gst-bridge/compare/audio_msgs@0.2.1...audio_msgs@1.0.0) (2026-12-20)
+
+
+### ⚠ BREAKING CHANGES
+
+* [sc-28654] move to ros 2 lyrical (#16)
+
+### Features
+
+* [sc-28654] move to ros 2 lyrical ([#16](https://github.com/greenroom-robotics/ros-gst-bridge/issues/16)) ([e9e87bc](https://github.com/greenroom-robotics/ros-gst-bridge/commit/e9e87bc1e5572cbaa18441e00b6d8c45500852bc))
+
 ## audio_msgs [0.2.1](https://github.com/greenroom-robotics/ros-gst-bridge/compare/audio_msgs@0.2.0...audio_msgs@0.2.1) (2026-12-09)
 
 
